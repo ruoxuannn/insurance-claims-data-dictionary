@@ -1,0 +1,12 @@
+field,dtype,null_count,null_pct,unique_values,sample_values
+claim_id,object,0,0.0,50000,"['CLM000001', 'CLM000002', 'CLM000003', 'CLM000004']"
+policy_id,object,0,0.0,38312,"['POL25795', 'POL10860', 'POL86820', 'POL64886']"
+claim_date,object,0,0.0,1461,"['01/02/2022', '12/04/2023', '01/11/2021', '09/11/2023']"
+dob,object,0,0.0,17379,"['19691211', '19840126', '19620219', '19660616']"
+gender,object,7061,14.12,6,"['Male', 'Female', 'M', 'F']"
+region,object,2426,4.85,5,"['KL', 'Selangor', 'Johor', 'Sabah']"
+claim_type,object,469,0.94,5,"['Medical', 'Property', 'Travel', 'Motor']"
+claim_amt_myr,float64,0,0.0,47039,"[6979.56, 5487.67, 2461.11, 4634.76]"
+approved,object,983,1.97,4,"['N', 'Y', '1', '0']"
+processing_days,float64,1517,3.03,89,"[51.0, 23.0, 16.0, 7.0]"
+agent_id,object,257,0.51,200,"['AGT0033', 'AGT0004', 'AGT0166', 'AGT0005']"

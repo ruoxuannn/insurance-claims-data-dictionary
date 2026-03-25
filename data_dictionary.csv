@@ -1,0 +1,12 @@
+field,data_type,business_def,format,nullable,validation_rule,notes
+claim_id,string,Unique identifier for each insurance claim submission,CLM + 6-digit zero-padded integer (e.g. CLM000001),No,Must match regex CLM\d{6}; must be unique,Primary key; used to join to policy and payment tables
+policy_id,string,Identifier linking the claim to an active insurance policy,POL + 5-digit integer,No,Must match regex POL\d{5}; foreign key to policy table,One policy may have multiple claims
+claim_date,date,Date on which the claim was submitted by the policyholder,Raw: DD/MM/YYYY → Standardised: YYYY-MM-DD,No,Must be a valid calendar date; cannot be a future date,Requires format normalisation before load
+dob,date,Date of birth of the primary policyholder,Raw: YYYYMMDD → Standardised: YYYY-MM-DD,No,Derived age must be between 18 and 100,Used to compute policyholder_age in transformed layer
+gender,string,Self-reported gender of the policyholder,Standardised to: Male | Female | Unknown,Yes,Raw values M/m/Male → Male; F/f/Female → Female; null → Unknown,Requires normalisation; nulls mapped to Unknown category
+region,string,Malaysian state or territory where the claim was filed,Categorical: KL | Selangor | Penang | Johor | Sabah,Yes,Must be a valid Malaysian state; nulls retained as Unknown,Used for regional performance segmentation in dashboards
+claim_type,string,Product line under which the claim was submitted,Standardised to: Medical | Motor | Property | Travel,Yes,Case-insensitive match to allowed values; nulls → Unknown,MEDICAL and Medical are normalised to Medical
+claim_amt_myr,float,Claimed amount in Malaysian Ringgit (MYR),"Numeric, 2 decimal places",No,Must be > 0; negative values flagged as data errors,~2% of records contain invalid negative values; excluded from analysis
+approved,boolean,Indicates whether the claim was approved for payout,Raw: Y/1 → True; N/0 → False,Yes,Standardised to boolean; nulls indicate pending review,Pending claims (~2%) are excluded from approval rate calculations
+processing_days,integer,Number of calendar days from claim submission to decision,Integer ≥ 1,Yes,Must be positive integer; nulls indicate unresolved claims,KPI target: ≤ 30 days; used in SLA compliance reporting
+agent_id,string,Identifier of the agent who processed the claim,AGT + 4-digit zero-padded integer,Yes,Must match regex AGT\d{4} if present; nulls = direct submission,Null indicates policyholder submitted directly without agent

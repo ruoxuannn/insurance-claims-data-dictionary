@@ -1,0 +1,13 @@
+source_field,source_type,target_field,target_type,transformation
+claim_id,string,claim_id,string,None — pass through as-is
+policy_id,string,policy_id,string,None — pass through as-is
+claim_date,string,claim_date,date,pd.to_datetime(dayfirst=True); coerce errors to NaT
+dob,string,dob,date,pd.to_datetime(format='%Y%m%d'); coerce errors to NaT
+dob + claim_date,derived,policyholder_age,float,(claim_date - dob).days / 365.25
+gender,string,gender,string,"Lowercase + map: m/male→Male, f/female→Female; null→Unknown"
+region,string,region,string,fillna('Unknown')
+claim_type,string,claim_type,string,str.title() to normalise case; null→Unknown
+claim_amt_myr,float,claim_amt_myr,float,Filter rows where value <= 0 (invalid)
+approved,string,approved,boolean,"Map Y/1→True, N/0→False; null = pending (retain as NaN)"
+processing_days,float,processing_days,integer,Cast to Int64 (nullable integer); null = unresolved
+agent_id,string,agent_id,string,None — null indicates direct submission
